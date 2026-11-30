@@ -316,6 +316,11 @@ badge carries the date it was checked ("as of 26 Sep").
   class and the cards' own `sold-out` class too.
 
 - For a race with an announced next edition but no card, it reads the race page's tag.
+- It lists dates ironman.com has published that `data/races` does not have yet, so they
+  can be added: a card dated to the day for a race whose next edition is only estimated
+  or tentative, and the date on the race page of each estimated race without a card
+  (read for that alone, after everything else). Once the date is added, the next refresh
+  reads its status.
 - Requests go one at a time, 2 s apart, with an honest `TriMap/1.0` User-Agent. After
   "too many requests" it waits as long as the site asks (within limits); if still
   refused, it requests no more race or registration pages.

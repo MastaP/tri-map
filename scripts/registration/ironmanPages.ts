@@ -212,13 +212,26 @@ export type RacePageReading = { label: string; dateText: string | null } | { err
  * has no tag.
  */
 export function readRacePage(html: string): RacePageReading {
-  const doc = parseHtml(html);
-  const heroes = findAll(doc, hasClass('race-hero-content'), { visibleOnly: true });
-  if (heroes.length !== 1) return { error: `${heroes.length} visible race heroes on the page` };
-  const hero = heroes[0]!;
-  const tag = findAll(hero, hasClass('tag'), { visibleOnly: true })[0];
+  const hero = raceHero(html);
+  if ('error' in hero) return hero;
+  const tag = findAll(hero.el, hasClass('tag'), { visibleOnly: true })[0];
   const label = tag ? visibleText(tag) : '';
   if (!label) return { error: 'no status tag in the race hero' };
+  return { label, dateText: heroDate(hero.el) };
+}
+
+/** The date in a race page's hero, with or without a status tag; an error when the hero is missing or repeated. */
+export function readRacePageDate(html: string): { dateText: string | null } | { error: string } {
+  const hero = raceHero(html);
+  return 'error' in hero ? hero : { dateText: heroDate(hero.el) };
+}
+
+function raceHero(html: string): { el: HtmlElement } | { error: string } {
+  const heroes = findAll(parseHtml(html), hasClass('race-hero-content'), { visibleOnly: true });
+  return heroes.length === 1 ? { el: heroes[0]! } : { error: `${heroes.length} visible race heroes on the page` };
+}
+
+function heroDate(hero: HtmlElement): string | null {
   const date = findAll(hero, (el) => el.tag === 'p' && el.classes.has('date'), { visibleOnly: true })[0];
-  return { label, dateText: (date && visibleText(date)) || null };
+  return (date && visibleText(date)) || null;
 }

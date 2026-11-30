@@ -9,12 +9,17 @@
  *    card shows a price or "SOLD OUT" (./ironmanPages.ts);
  * 3. for a race with an announced next edition but no card, the race page's status tag.
  *
+ * It also reports dates ironman.com has published that data/races does not have yet: a
+ * card dated to the day for a race whose next edition is only estimated or tentative, and,
+ * read only for this, the race page of each estimated race without a card.
+ *
  * Pure parsing and matching here; scripts/refresh-ironman.ts does the requests (through
  * scripts/registration/run.ts). The pages answer an honest User-Agent from a normal
  * connection but block GitHub-hosted runners (Cloudflare), so this runs by hand, never in
  * CI, and never tries to get round a block.
  */
 import {
+  EDITION_MATCH_DAYS,
   editionMatches,
   REGISTRATION_STATUSES,
   type RegistrationEntry,
@@ -22,10 +27,10 @@ import {
   type RegistrationStatus,
 } from '../../src/data/registration.ts';
 import type { Race } from '../../src/data/types.ts';
-import type { ISODate } from '../../src/lib/dates.ts';
+import { daysBetween, type ISODate } from '../../src/lib/dates.ts';
 import { countBy, fileErrors, MIN_MATCH_SHARE, sortedEntries, type Fetcher } from './common.ts';
 import { decodeEntities } from './html.ts';
-import { readRacePage, readRegisterPage } from './ironmanPages.ts';
+import { readRacePage, readRacePageDate, readRegisterPage } from './ironmanPages.ts';
 
 export const IRONMAN_ORIGIN = 'https://www.ironman.com';
 export const IRONMAN_LISTING = `${IRONMAN_ORIGIN}/races`;
@@ -185,9 +190,22 @@ export interface IronmanMatch {
   withoutCard: Race[];
   /** Entries about another edition than the race's next one in data/races: the app will not show them. */
   otherEdition: { race: Race; editionDate: string | undefined }[];
+  /** Cards (whatever their tag) dated to the day for a race whose next edition in data/races is estimated or tentative. */
+  unlisted: UnlistedDate[];
   /** Cards for a race that already had one (the first wins). */
   duplicates: IronmanCard[];
 }
+
+/** A date ironman.com gives a race's next edition that data/races does not have yet. */
+export interface UnlistedDate {
+  race: Race;
+  /** The day ironman.com shows. */
+  date: ISODate;
+  /** The page that shows it: the card's race page, a registration page or a race page. */
+  url: string;
+}
+
+const isDay = (date: string): date is ISODate => /^\d{4}-\d{2}-\d{2}$/.test(date);
 
 /** Match race-finder cards to data/races by the race's `url`. */
 export function matchIronmanCards(cards: readonly IronmanCard[], races: readonly Race[]): IronmanMatch {
@@ -203,9 +221,12 @@ export function matchIronmanCards(cards: readonly IronmanCard[], races: readonly
     unknownLabel: [],
     withoutCard: [],
     otherEdition: [],
+    unlisted: [],
     duplicates: [],
   };
   const carded = new Set<string>();
+  /** Race id → its card's date and race page, for every matched card. */
+  const dated: Record<string, DatedPage> = {};
   for (const card of cards) {
     const matched = byUrl.get(normalizeRaceUrl(card.url)) ?? [];
     if (!matched.length) {
@@ -217,6 +238,9 @@ export function matchIronmanCards(cards: readonly IronmanCard[], races: readonly
       continue;
     }
     for (const r of matched) carded.add(r.id);
+    const editionDate = parseCardDate(card.dateText);
+    // Its date counts whatever the tag says (none, unknown, "By Qualification Only").
+    for (const r of matched) dated[r.id] = { ...(editionDate ? { editionDate } : {}), url: card.url };
     const status = card.label ? ironmanStatus(card.label) : null;
     if (status === 'skip') {
       out.skipped.push({ card, raceIds: matched.map((r) => r.id) });
@@ -226,7 +250,6 @@ export function matchIronmanCards(cards: readonly IronmanCard[], races: readonly
       out.unknownLabel.push(card);
       continue;
     }
-    const editionDate = parseCardDate(card.dateText);
     for (const r of matched) {
       out.entries[r.id] = {
         status,
@@ -238,8 +261,32 @@ export function matchIronmanCards(cards: readonly IronmanCard[], races: readonly
     }
   }
   out.otherEdition = otherEditions(out.entries, races);
+  out.unlisted = unlistedDates(dated, races);
   out.withoutCard = races.filter((r) => r.brand === 'ironman' && r.nextEdition && !carded.has(r.id));
   return out;
+}
+
+/** A page's date for a race: a card's, or a status entry's. */
+type DatedPage = Pick<RegistrationEntry, 'editionDate' | 'url'>;
+
+/**
+ * Pages (cards, status entries) dated to the day for a race whose next edition in
+ * data/races is only estimated or tentative, about that edition: ironman.com has published
+ * the date (or a different day). otherEditions cannot see these, because an estimate
+ * matches any date in its year: IRONMAN 70.3 Hradec Králové's card said "August 15, 2027"
+ * while data/races only estimated 2027.
+ */
+export function unlistedDates(pages: Record<string, DatedPage>, races: readonly Race[]): UnlistedDate[] {
+  const byId = new Map(races.map((r) => [r.id, r]));
+  return Object.entries(pages).flatMap(([id, entry]) => {
+    const race = byId.get(id);
+    const next = race?.nextEdition;
+    const date = entry.editionDate;
+    if (!race || !next || next.status === 'confirmed' || !date || !isDay(date) || !editionMatches(date, next)) {
+      return [];
+    }
+    return [{ race, date, url: entry.url ?? race.url }];
+  });
 }
 
 /** Entries about another edition than the race's next one in data/races (the app will not show them). */
@@ -278,7 +325,21 @@ export interface IronmanRefresh {
   match?: IronmanMatch;
   /** The registration pages (Flex90 cards) and race pages (no card) read after the finder. */
   checks: PageCheck[];
+  /** The race pages of estimated races without a card, read only for their date. */
+  dateChecks?: DateCheck[];
+  /** Dates ironman.com shows that data/races does not have yet (from cards and race pages). */
+  unlisted?: UnlistedDate[];
   file?: RegistrationFile;
+}
+
+/** The race page of an estimated race without a card, read only for its date. */
+export interface DateCheck {
+  url: string;
+  raceIds: string[];
+  /** The date as the page shows it ("TBD", "October 24, 2027"), when the page could be read. */
+  dateText?: string;
+  /** Why the page could not be read. */
+  reason?: string;
 }
 
 type PageFetch = { html: string } | { reason: string };
@@ -318,6 +379,54 @@ function groupBy<T>(items: readonly T[], key: (t: T) => string): [string, T[]][]
   return [...groups];
 }
 
+/** A race's page as https. */
+const racePageUrl = (race: Race) => new URL(race.url, IRONMAN_ORIGIN).toString().replace(/^http:/, 'https:');
+
+/** Only ironman.com race pages are read: this parses their markup, and asks nothing of other sites. */
+const isIronmanPage = (url: string) => /(^|\.)ironman\.com$/i.test(new URL(url).hostname);
+
+/**
+ * Estimated races without a card: read the date in each race page's hero, only to report
+ * one that data/races does not have (an upcoming day, not within EDITION_MATCH_DAYS of a
+ * listed edition). No status is written: the race's next edition is not in data/races,
+ * and once it is, the next refresh reads its status (from its card, or from this page).
+ */
+async function checkEstimatedRacePages(
+  get: (url: string) => Promise<PageFetch>,
+  withoutCard: readonly Race[],
+  today: ISODate,
+): Promise<{ checks: DateCheck[]; unlisted: UnlistedDate[] }> {
+  const estimated = withoutCard.filter((r) => r.nextEdition?.estimated);
+  const checks: DateCheck[] = [];
+  const unlisted: UnlistedDate[] = [];
+  for (const [, group] of groupBy(estimated, (r) => normalizeRaceUrl(r.url))) {
+    const url = racePageUrl(group[0]!);
+    const raceIds = group.map((r) => r.id);
+    if (!isIronmanPage(url)) {
+      checks.push({ url, raceIds, reason: 'not an ironman.com race page' });
+      continue;
+    }
+    const page = await get(url);
+    if ('reason' in page) {
+      checks.push({ url, raceIds, reason: page.reason });
+      continue;
+    }
+    const hero = readRacePageDate(page.html);
+    if ('error' in hero) {
+      checks.push({ url, raceIds, reason: hero.error });
+      continue;
+    }
+    checks.push({ url, raceIds, dateText: hero.dateText ?? '' });
+    const date = parseCardDate(hero.dateText);
+    if (!date || !isDay(date) || date < today) continue;
+    for (const race of group) {
+      if (race.editions.some((e) => Math.abs(daysBetween(e.date, date)) <= EDITION_MATCH_DAYS)) continue;
+      unlisted.push({ race, date, url });
+    }
+  }
+  return { checks, unlisted };
+}
+
 /**
  * Races with an announced (not estimated) next edition and no card: read the status tag
  * and date in the race page's hero. Written only when the page's date is the race's next
@@ -331,12 +440,11 @@ async function checkRacePages(
   const announced = withoutCard.filter((r) => r.nextEdition && !r.nextEdition.estimated);
   const checks: PageCheck[] = [];
   for (const [, group] of groupBy(announced, (r) => normalizeRaceUrl(r.url))) {
-    const url = new URL(group[0]!.url, IRONMAN_ORIGIN).toString().replace(/^http:/, 'https:');
+    const url = racePageUrl(group[0]!);
     const raceIds = group.map((r) => r.id);
     const none = (reason: string, ids = raceIds) =>
       checks.push({ kind: 'race-page', url, raceIds: ids, status: null, reason });
-    // Only ironman.com race pages: this reads their markup, and asks nothing of other sites.
-    if (!/(^|\.)ironman\.com$/i.test(new URL(url).hostname)) {
+    if (!isIronmanPage(url)) {
       none('not an ironman.com race page');
       continue;
     }
@@ -489,6 +597,15 @@ export async function refreshIronman({
   checks.push(...(await checkRacePages(get, match.withoutCard, match.entries)));
   checks.push(...(await checkFlex90(get, match.entries)));
   match.otherEdition = otherEditions(match.entries, races);
+  // Last, so that a rate limit costs no race its status.
+  const dated = await checkEstimatedRacePages(get, match.withoutCard, today);
+  const dateChecks = dated.checks;
+  // The cards' dates (kept when a Flex90 registration page could not be read), then the
+  // registration and race pages', one per race.
+  const seenRaces = new Set<string>();
+  const unlisted = [...match.unlisted, ...unlistedDates(match.entries, races), ...dated.unlisted].filter(
+    (u) => !seenRaces.has(u.race.id) && seenRaces.add(u.race.id),
+  );
 
   const listed = races.filter((r) => r.brand === 'ironman' && r.nextEdition).length;
   const matched = Object.keys(match.entries).length;
@@ -500,6 +617,8 @@ export async function refreshIronman({
       cards,
       match,
       checks,
+      dateChecks,
+      unlisted,
     };
   }
   const file: RegistrationFile = {
@@ -516,9 +635,11 @@ export async function refreshIronman({
       cards,
       match,
       checks,
+      dateChecks,
+      unlisted,
     };
   }
-  return { ok: true, pages: page, cards, match, checks, file };
+  return { ok: true, pages: page, cards, match, checks, dateChecks, unlisted, file };
 }
 
 /** The refresh summary printed by `npm run refresh:ironman`. */
@@ -591,6 +712,26 @@ export function ironmanSummary(r: IronmanRefresh): string {
         ({ race, editionDate }) =>
           `    ${race.id}: status for ${editionDate ?? 'no date'}, next edition ${race.nextEdition?.date ?? 'none'}`,
       ),
+    );
+  }
+  const dated = r.dateChecks ?? [];
+  if (dated.length) {
+    const unread = dated.filter((c) => c.reason);
+    lines.push(
+      `${dated.length} race pages read for their date (estimated next edition, no card)${unread.length ? `; ${unread.length} could not be read:` : '.'}`,
+    );
+    lines.push(...unread.map((c) => `    ${c.raceIds.join(', ')}: ${c.reason} · ${c.url}`));
+  }
+  const unlisted = r.unlisted ?? [];
+  if (unlisted.length) {
+    lines.push(
+      `${unlisted.length} dates on ironman.com that data/races does not have (add them, then refresh again for their status):`,
+    );
+    lines.push(
+      ...unlisted.map(({ race, date, url }) => {
+        const next = race.nextEdition;
+        return `    ${race.id}: ${date} on ironman.com, ${next ? `${next.status} ${next.date}` : 'no next edition'} in data/races · ${url}`;
+      }),
     );
   }
   return lines.join('\n');

@@ -182,6 +182,41 @@ describe('matchIronmanCards', () => {
     expect(m.otherEdition.map((o) => o.race.id)).toEqual(['ironman-nice-world-championship-half']);
   });
 
+  it('reports a card dated to the day when data/races only estimates or tentatively dates that edition', () => {
+    expect(m.unlisted).toEqual([]); // every card date is a confirmed edition
+    const others = races.filter((r) => r.id !== 'ironman-leeds-full');
+    const estimated = deriveRaces([race('ironman-leeds-full', 'im-leeds', '2026-08-16')], TODAY);
+    expect(estimated[0]!.nextEdition).toMatchObject({ estimated: true, date: '2027-08-15' });
+    const r = matchIronmanCards(cards, [...others, ...estimated]);
+    expect(r.unlisted.map((u) => [u.race.id, u.date, u.url])).toEqual([
+      ['ironman-leeds-full', '2027-08-15', 'https://www.ironman.com/races/im-leeds'],
+    ]);
+    // An estimate matches any date in its year, so the status is kept and not flagged as another edition.
+    expect(r.entries['ironman-leeds-full']).toMatchObject({ editionDate: '2027-08-15' });
+    expect(r.otherEdition.map((o) => o.race.id)).toEqual(['ironman-nice-world-championship-half']);
+
+    const tentative = deriveRaces(
+      [
+        race('ironman-leeds-full', 'im-leeds', '2026-08-16', {
+          editions: [
+            { date: '2026-08-16', status: 'confirmed' },
+            { date: '2027-08-14', status: 'tentative' },
+          ],
+        }),
+      ],
+      TODAY,
+    );
+    expect(matchIronmanCards(cards, [...others, ...tentative]).unlisted.map((u) => u.date)).toEqual(['2027-08-15']);
+
+    // A card whose tag gives no status still dates the race.
+    for (const label of [null, 'Something New', 'By Qualification Only']) {
+      const relabelled = cards.map((c) => (c.url.endsWith('/im-leeds') ? { ...c, label } : c));
+      const r2 = matchIronmanCards(relabelled, [...others, ...estimated]);
+      expect(r2.entries['ironman-leeds-full']).toBeUndefined();
+      expect(r2.unlisted.map((u) => [u.race.id, u.date])).toEqual([['ironman-leeds-full', '2027-08-15']]);
+    }
+  });
+
   it('lists cards without a race and keeps the first card of a race', () => {
     const extra = { ...cards[4]!, url: 'https://www.ironman.com/races/im-somewhere-new' };
     const again = { ...cards[4]!, label: 'Registration Now Open' };
@@ -308,7 +343,7 @@ describe('refreshIronman', () => {
     const extra = deriveRaces(
       [
         wisconsin('ironman-madison-full', '2027-09-12'),
-        race('ironman-warsaw-half', 'im703-warsaw', '2026-06-07'), // estimated next edition only: not requested
+        race('ironman-warsaw-half', 'im703-warsaw', '2026-06-07'), // estimated next edition only: no status
       ],
       TODAY,
     );
@@ -324,7 +359,7 @@ describe('refreshIronman', () => {
       editionDate: '2027-09-12',
       url: 'https://www.ironman.com/races/im-wisconsin',
     });
-    expect(fetcher.urls).not.toContain('https://www.ironman.com/races/im703-warsaw');
+    expect(r.file!.races['ironman-warsaw-half']).toBeUndefined();
     expect(ironmanSummary(r)).toMatch(/ironman-madison-full: opening-soon \(Registration Opening Soon\)/);
 
     // The same page, but data/races says 2028: the page's 2027 status is not about that edition.
@@ -338,6 +373,80 @@ describe('refreshIronman', () => {
     expect(wrong.file!.races['ironman-madison-full']).toBeUndefined();
     expect(wrong.checks.find((c) => c.url === 'https://www.ironman.com/races/im-wisconsin')!.reason).toBe(
       'the page\'s date "September 12, 2027" is not the next edition (2028-09-10)',
+    );
+  });
+
+  it('reads the race page of an estimated race without a card for its date only, last', async () => {
+    const extra = deriveRaces(
+      [
+        race('ironman-warsaw-half', 'im703-warsaw', '2026-06-07'),
+        race('ironman-gdynia-half', 'im703-gdynia', '2026-07-19'),
+        race('ironman-krakow-half', 'im703-krakow', '2026-08-02'),
+        race('ironman-baku-half', 'im703-baku', '2026-09-06'),
+        race('ironman-poznan-half', 'im703-poznan', '2026-08-30'),
+      ],
+      TODAY,
+    );
+    const wisconsin = registrationSample('ironman/race-page-wisconsin.html');
+    const untagged = wisconsin.replace('>Registration Opening Soon', '>');
+    const fetcher = served(finder, {
+      '/races/im703-warsaw': ok(wisconsin), // "September 12, 2027"
+      '/races/im703-gdynia': ok(wisconsin.replace('September 12, 2027', 'TBD')),
+      '/races/im703-krakow': ok(wisconsin.replace('September 12, 2027', 'August 2, 2026')), // the past race
+      // No status tag: no status would be read from it, but its date is.
+      '/races/im703-poznan': ok(untagged.replace('September 12, 2027', 'August 29, 2027')),
+      '/races/im-leeds/register': leedsPage('register-open-boise', 'July 24th, 2027'),
+    });
+    const r = await refreshIronman({ fetcher, races: [...races, ...extra], now, today: TODAY });
+    expect(r.ok).toBe(true);
+    const url = (slug: string) => `https://www.ironman.com/races/${slug}`;
+    // After the pages that give a status, so a rate limit costs no race its status.
+    expect(fetcher.urls.slice(-6)).toEqual([
+      url('im-leeds/register'),
+      url('im703-warsaw'),
+      url('im703-gdynia'),
+      url('im703-krakow'),
+      url('im703-baku'),
+      url('im703-poznan'),
+    ]);
+    expect(r.dateChecks).toEqual([
+      { url: url('im703-warsaw'), raceIds: ['ironman-warsaw-half'], dateText: 'September 12, 2027' },
+      { url: url('im703-gdynia'), raceIds: ['ironman-gdynia-half'], dateText: 'TBD' },
+      { url: url('im703-krakow'), raceIds: ['ironman-krakow-half'], dateText: 'August 2, 2026' },
+      { url: url('im703-baku'), raceIds: ['ironman-baku-half'], reason: 'HTTP 404' },
+      { url: url('im703-poznan'), raceIds: ['ironman-poznan-half'], dateText: 'August 29, 2027' },
+    ]);
+    expect(r.unlisted!.map((u) => [u.race.id, u.date, u.url])).toEqual([
+      ['ironman-warsaw-half', '2027-09-12', url('im703-warsaw')],
+      ['ironman-poznan-half', '2027-08-29', url('im703-poznan')],
+    ]);
+    // Read for the date only: the race's next edition is not in data/races, so no status.
+    for (const r0 of extra) expect(r.file!.races[r0.id]).toBeUndefined();
+    const summary = ironmanSummary(r);
+    expect(summary).toContain(
+      '5 race pages read for their date (estimated next edition, no card); 1 could not be read:\n' +
+        `    ironman-baku-half: HTTP 404 · ${url('im703-baku')}`,
+    );
+    expect(summary).toContain(
+      '2 dates on ironman.com that data/races does not have (add them, then refresh again for their status):\n' +
+        `    ironman-warsaw-half: 2027-09-12 on ironman.com, estimated 2027-06-06 in data/races · ${url('im703-warsaw')}`,
+    );
+  });
+
+  it("reports a card's date data/races lacks even when its registration page gives no status", async () => {
+    const estimated = deriveRaces([race('ironman-leeds-full', 'im-leeds', '2026-08-16')], TODAY);
+    const r = await refreshIronman({
+      fetcher: served(finder), // Leeds's registration page: 404
+      races: [...races.filter((r0) => r0.id !== 'ironman-leeds-full'), ...estimated],
+      now,
+      today: TODAY,
+    });
+    expect(r.file!.races['ironman-leeds-full']).toBeUndefined();
+    expect(r.unlisted!.map((u) => [u.race.id, u.date, u.url])).toEqual([
+      ['ironman-leeds-full', '2027-08-15', 'https://www.ironman.com/races/im-leeds'],
+    ]);
+    expect(ironmanSummary(r)).toMatch(
+      /ironman-leeds-full: 2027-08-15 on ironman\.com, estimated 2027-08-15 in data\/races/,
     );
   });
 
