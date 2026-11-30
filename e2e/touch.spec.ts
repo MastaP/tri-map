@@ -126,6 +126,7 @@ test('desktop with a mouse keeps its compact controls', async ({ page }) => {
   expect(await height('Share this search')).toBe(32);
   expect(await height('Light theme')).toBe(28);
   expect((await page.getByRole('link', { name: 'TriMap on GitHub' }).boundingBox())!.height).toBe(32);
+  expect((await page.getByRole('link', { name: 'Instagram' }).boundingBox())!.height).toBe(32);
 });
 
 test('the results toolbar fits on one line, with "Clear" and "Nearest", at every width', async ({ browser }) => {

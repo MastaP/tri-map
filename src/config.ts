@@ -9,6 +9,9 @@ export const RACE_PAGES: boolean = import.meta.env.PROD;
 /** GitHub repository URL; empty when unknown (local build without a remote). */
 export const REPO_URL: string = __REPO_URL__.replace(/\/+$/, '');
 
+/** The maintainer's Instagram, linked from the header next to GitHub. A fork should change it, or empty it to drop the link. */
+export const INSTAGRAM_URL: string = 'https://www.instagram.com/pgrigorenko/';
+
 /** "Report a correction" link: a pre-filled GitHub issue. */
 export function correctionUrl(race?: Race): string | null {
   if (!REPO_URL) return null;

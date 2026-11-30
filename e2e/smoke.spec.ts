@@ -30,6 +30,14 @@ test.describe('TriMap smoke', () => {
     );
   });
 
+  test('the header links to Instagram, after GitHub', async ({ page }) => {
+    await openApp(page);
+    const instagram = page.getByRole('banner').getByRole('link', { name: 'Instagram' });
+    await expect(instagram).toHaveAttribute('href', 'https://www.instagram.com/pgrigorenko/');
+    const github = page.getByRole('banner').getByRole('link', { name: 'TriMap on GitHub' });
+    expect((await instagram.boundingBox())!.x).toBeGreaterThan((await github.boundingBox())!.x);
+  });
+
   test('map canvas and brand markers are present', async ({ page }) => {
     await openApp(page);
     await waitForMap(page);

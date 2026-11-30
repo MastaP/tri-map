@@ -370,8 +370,9 @@ correction" links are derived from the repository automatically in Actions; set
 `VITE_REPO_URL` to override it (for example for a local build). Share previews need the
 site's absolute URL: it defaults to the repository's GitHub Pages URL; set
 `VITE_SITE_URL` for a custom domain (`deploy.yml` sets `https://trimap.live/`; a fork
-should change or remove it). Likewise the "Buy me a coffee" link (`src/support.ts`) and
-the repository's Sponsor button (`.github/FUNDING.yml`) name this project's account.
+should change or remove it). Likewise the "Buy me a coffee" link (`src/support.ts`), the
+repository's Sponsor button (`.github/FUNDING.yml`) and the Instagram link in the header
+(`INSTAGRAM_URL` in `src/config.ts`) name this project's accounts.
 
 Pull requests run `.github/workflows/ci.yml` (checks, build and the e2e suite) without
 deploying.

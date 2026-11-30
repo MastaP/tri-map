@@ -1,6 +1,6 @@
-import { REPO_URL } from '../config.ts';
+import { INSTAGRAM_URL, REPO_URL } from '../config.ts';
 import type { ThemePref } from '../hooks/useTheme.ts';
-import { GitHubIcon, LogoMark } from './Icons.tsx';
+import { GitHubIcon, InstagramIcon, LogoMark } from './Icons.tsx';
 import { ThemeToggle } from './ThemeToggle.tsx';
 
 interface Props {
@@ -51,6 +51,18 @@ export function Header({ freshness, raceCount, themePref, onThemeChange, compact
             title="Source code on GitHub"
           >
             <GitHubIcon className="size-[18px]" />
+          </a>
+        )}
+        {INSTAGRAM_URL && (
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="grid size-8 place-items-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-fg max-sm:hidden pointer-coarse:size-11"
+            aria-label="Instagram"
+            title="Follow on Instagram"
+          >
+            <InstagramIcon className="size-[18px]" />
           </a>
         )}
         <ThemeToggle pref={themePref} onChange={onThemeChange} compact={compact} />
