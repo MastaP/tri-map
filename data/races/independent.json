@@ -535,15 +535,21 @@
       {
         "date": "2026-06-27",
         "status": "confirmed"
+      },
+      {
+        "date": "2027-06-26",
+        "status": "confirmed"
       }
     ],
     "swim": "lake",
     "notes": "1.9/90/21.1 km; swim in Jezioro Suskie; Susz bills itself as the capital of Polish triathlon",
     "sources": [
       "https://triathlon.susz.pl/pl/dla-zawodnika/harmonogram-zawodow-2026",
-      "https://triathlon.susz.pl/media/attachments/2026/01/07/regulamin-susz-triathlon-2026---dystans-redni.pdf"
+      "https://triathlon.susz.pl/media/attachments/2026/01/07/regulamin-susz-triathlon-2026---dystans-redni.pdf",
+      "https://triathlon.susz.pl/pl/news/st-2027-otwieramy-zapisy",
+      "https://triathlon.susz.pl/media/attachments/2026/11/10/susz-tri-2027-sredni-regulamin.pdf"
     ],
-    "verifiedAt": "2026-10-27"
+    "verifiedAt": "2026-11-30"
   },
   {
     "id": "independent-swedeman-full",
@@ -864,17 +870,23 @@
       {
         "date": "2026-08-09",
         "status": "confirmed"
+      },
+      {
+        "date": "2027-08-22",
+        "status": "tentative"
       }
     ],
     "swim": "lake",
     "bike": "flat",
     "run": "flat",
-    "notes": "Hungary's classic long-distance race (37th edition in 2026); swim at Gyékényes lake, finish in Nagyatád",
+    "notes": "Hungary's classic long-distance race; swim at Gyékényes lake, finish in Nagyatád. 2027 date from the federation's draft calendar",
     "sources": [
       "https://www.extrememan.hu/",
-      "https://www.extrememan.hu/filekezelorendszer/dok/kozos/versenyki%C3%ADr%C3%A1sok%202026/Nagyata%CC%81d%20Versenykii%CC%81ra%CC%81s.pdf"
+      "https://www.extrememan.hu/filekezelorendszer/dok/kozos/versenyki%C3%ADr%C3%A1sok%202026/Nagyata%CC%81d%20Versenykii%CC%81ra%CC%81s.pdf",
+      "https://triatlon.hu/versenynaptar/",
+      "https://triatlon.hu/egyeb/elkeszult-a-2027-es-versenynaptar-indult-a-tervezes-a-kovetkezo-szezonra/"
     ],
-    "verifiedAt": "2026-10-27"
+    "verifiedAt": "2026-11-30"
   },
   {
     "id": "independent-embrunman-full",
@@ -1303,6 +1315,10 @@
       {
         "date": "2026-09-26",
         "status": "confirmed"
+      },
+      {
+        "date": "2027-09-25",
+        "status": "confirmed"
       }
     ],
     "swim": "lake",
@@ -1319,7 +1335,7 @@
       "https://fftri.t2area.com/calendrier/natureman/triathlon-l.html",
       "https://natureman-var.fr/en/3886-2/"
     ],
-    "verifiedAt": "2026-09-25"
+    "verifiedAt": "2026-11-30"
   },
   {
     "id": "independent-greek-hero-full",

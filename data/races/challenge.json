@@ -881,19 +881,20 @@
     "editions": [
       {
         "date": "2026-10-24",
-        "status": "confirmed"
+        "status": "cancelled"
       }
     ],
     "swim": "lake",
     "bike": "flat",
     "run": "flat",
-    "notes": "New in 2026. Swim in Bainiao Lake, Haiwan National Forest Park; flat coastal bike on Hangzhou Bay.",
+    "notes": "New in 2026, but that race was cancelled the day before for a typhoon. Swim in Bainiao Lake; flat coastal bike on Hangzhou Bay.",
     "sources": [
       "https://challenge-shanghai.com/",
       "https://challengefamily.com/news/challenge-family-announces-china-expansion-with-launch-of-challenge-shanghai/",
-      "https://challengefamily.com/races/challenge-shanghai/"
+      "https://challengefamily.com/races/challenge-shanghai/",
+      "https://challenge-shanghai.com/news/challenge-shanghai-event-cancellation-typhoon-update/"
     ],
-    "verifiedAt": "2026-10-27"
+    "verifiedAt": "2026-11-30"
   },
   {
     "id": "challenge-barcelona-half",
@@ -910,6 +911,10 @@
       {
         "date": "2026-10-25",
         "status": "confirmed"
+      },
+      {
+        "date": "2027-10-24",
+        "status": "confirmed"
       }
     ],
     "swim": "ocean",
@@ -920,7 +925,7 @@
       "https://www.triathlon.barcelona/en/atletas/distances-modalities/middle/",
       "https://challengefamily.com/races/challenge-barcelona/"
     ],
-    "verifiedAt": "2026-10-27"
+    "verifiedAt": "2026-11-30"
   },
   {
     "id": "challenge-forte-village-half",

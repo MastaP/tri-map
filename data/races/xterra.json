@@ -1029,6 +1029,10 @@
       {
         "date": "2026-10-10",
         "status": "confirmed"
+      },
+      {
+        "date": "2027-09-18",
+        "status": "confirmed"
       }
     ],
     "swim": "lake",
@@ -1040,7 +1044,7 @@
       "run": 10
     },
     "entry": "qualification",
-    "notes": "Age-group entry by qualifying slot only; Grindstone Lake at ~2,100 m; Ruidoso hosts Worlds 2026-2028, 2027 date TBA",
+    "notes": "Age-group entry by qualifying slot only; Grindstone Lake at ~2,100 m; Ruidoso hosts Worlds 2026-2028, in mid-September from 2027",
     "sources": [
       "https://www.xterraplanet.com/event/xterra-ruidoso",
       "https://www.xterraplanet.com/race/xterra-ruidoso-full-distance-triathlon",
@@ -1048,7 +1052,7 @@
       "https://www.xterraplanet.com/race-rules/xterra-world-championship-qualification",
       "https://www.ruidoso-nm.gov/news-info/7ekygx4tbhdf3datfbfkztcr42437f"
     ],
-    "verifiedAt": "2026-11-02"
+    "verifiedAt": "2026-11-30"
   },
   {
     "id": "xterra-suzhou-cross",
@@ -1065,6 +1069,10 @@
       {
         "date": "2026-11-01",
         "status": "confirmed"
+      },
+      {
+        "date": "2027-10-31",
+        "status": "tentative"
       }
     ],
     "swim": "lake",
@@ -1075,14 +1083,15 @@
       "bike": 26,
       "run": 9.5
     },
-    "notes": "World Cup finale, first held 2026; Lake Taihu swim, purpose-built MTB trails at Yuyang Bay; 2027 date not announced",
+    "notes": "World Cup finale, first held 2026; Lake Taihu swim, MTB trails at Yuyang Bay; 2027 event 28-31 Oct, provisional; last day assumed",
     "sources": [
       "https://www.xterraplanet.com/event/xterra-suzhou",
       "https://www.xterraplanet.com/race/xterra-suzhou-full-distance-triathlon",
       "https://results.xterraplanet.com/results/b8ae46ba-57ba-411b-be68-3ee28c6ed8a9",
-      "https://www.xterraplanet.com/world-cup"
+      "https://www.xterraplanet.com/world-cup",
+      "https://www.xterraplanet.com/world-tour/2027"
     ],
-    "verifiedAt": "2026-11-02"
+    "verifiedAt": "2026-11-30"
   },
   {
     "id": "xterra-moorea-cross",
@@ -1131,6 +1140,10 @@
       {
         "date": "2026-11-21",
         "status": "confirmed"
+      },
+      {
+        "date": "2027-11-20",
+        "status": "tentative"
       }
     ],
     "swim": "ocean",
@@ -1141,15 +1154,16 @@
       "bike": 32,
       "run": 10
     },
-    "notes": "Solaz Resort; Sea of Cortez swim, 2-lap desert MTB (~700 m), 2-lap run; 2027 date not announced",
+    "notes": "Solaz Resort; Sea of Cortez swim, 2-lap desert MTB (~700 m), 2-lap run; 2027 event 20-21 Nov, provisional; Saturday assumed as in 2026",
     "sources": [
       "https://www.xterraplanet.com/event/xterra-cabo",
       "https://www.xterraplanet.com/race/xterra-cabo-full-distance-triathlon",
       "https://www.xterramexico.com/cabo",
       "https://ridewithgps.com/routes/47790540",
-      "https://ridewithgps.com/routes/48899697"
+      "https://ridewithgps.com/routes/48899697",
+      "https://www.xterraplanet.com/world-tour/2027"
     ],
-    "verifiedAt": "2026-11-02"
+    "verifiedAt": "2026-11-30"
   },
   {
     "id": "xterra-pokhara-cross",

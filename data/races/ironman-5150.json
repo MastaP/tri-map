@@ -394,17 +394,21 @@
       {
         "date": "2026-08-16",
         "status": "confirmed"
+      },
+      {
+        "date": "2027-08-15",
+        "status": "confirmed"
       }
     ],
     "swim": "river",
     "bike": "rolling",
     "run": "flat",
-    "notes": "Swim in the Elbe (Labe) in the city centre; same day as IRONMAN 70.3 Hradec Králové. 2027 date TBA.",
+    "notes": "Swim in the Elbe (Labe) in the city centre; same day as IRONMAN 70.3 Hradec Králové.",
     "sources": [
       "https://www.ironman.com/races/5150-hradec-kralove",
       "https://labs-v2.competitor.com/results/event/a784d6d6-1bf7-4ff2-b19c-2bc6273dd3fa"
     ],
-    "verifiedAt": "2026-11-23"
+    "verifiedAt": "2026-11-30"
   },
   {
     "id": "ironman-poznan-olympic",
