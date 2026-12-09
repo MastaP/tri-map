@@ -1323,5 +1323,32 @@
       "https://triathlonplan.nl/nieuws/ironman-70-3-maastricht-2027/"
     ],
     "verifiedAt": "2026-11-20"
+  },
+  {
+    "id": "ironman-ohrid-half",
+    "name": "IRONMAN 70.3 Ohrid",
+    "brand": "ironman",
+    "series": "IRONMAN 70.3",
+    "distance": "half",
+    "city": "Ohrid",
+    "country": "MK",
+    "lat": 41.1123,
+    "lng": 20.8016,
+    "url": "https://www.ironman.com/races/im703-ohrid",
+    "editions": [
+      {
+        "date": "2027-06-20",
+        "status": "confirmed"
+      }
+    ],
+    "swim": "lake",
+    "bike": "rolling",
+    "run": "flat",
+    "notes": "New race, first edition 2027. Swim in Lake Ohrid; venue not published yet, pin on Ohrid town.",
+    "sources": [
+      "https://www.ironman.com/races/im703-ohrid",
+      "https://www.ironman.com/races/im703-ohrid/directions"
+    ],
+    "verifiedAt": "2026-12-09"
   }
 ]

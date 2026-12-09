@@ -1,6 +1,6 @@
 {
   "source": "https://www.ironman.com/races",
-  "checkedAt": "2026-12-03T15:26:44.222Z",
+  "checkedAt": "2026-12-09T08:55:58.822Z",
   "races": {
     "ironman-agadir-half": {
       "status": "open",
@@ -59,8 +59,8 @@
       "url": "https://www.ironman.com/races/im703-maine"
     },
     "ironman-bahrain-half": {
-      "status": "open",
-      "label": "Registration Now Open",
+      "status": "closed",
+      "label": "Race Weekend",
       "method": "finder",
       "editionDate": "2026-12-11",
       "url": "https://www.ironman.com/races/im703-bahrain"
@@ -111,7 +111,7 @@
       "status": "sold-out",
       "label": "Registration Sold Out",
       "method": "finder",
-      "editionDate": "2026-12-06",
+      "editionDate": "2027-12-05",
       "url": "https://www.ironman.com/races/im-western-australia"
     },
     "ironman-cairns-full": {
@@ -197,6 +197,20 @@
       "method": "finder",
       "editionDate": "2027-05-16",
       "url": "https://www.ironman.com/races/im703-chattanooga"
+    },
+    "ironman-chennai-half": {
+      "status": "open",
+      "label": "Registration Now Open",
+      "method": "finder",
+      "editionDate": "2027-03-07",
+      "url": "https://www.ironman.com/races/im703-chennai"
+    },
+    "ironman-chennai-olympic": {
+      "status": "open",
+      "label": "Registration Now Open",
+      "method": "finder",
+      "editionDate": "2027-03-07",
+      "url": "https://www.ironman.com/races/5150-chennai"
     },
     "ironman-cochrane-half": {
       "status": "open",
@@ -296,6 +310,13 @@
       "editionDate": "2027-07-25",
       "url": "https://www.ironman.com/races/im703-desaru-coast"
     },
+    "ironman-dhofar-half": {
+      "status": "opening-soon",
+      "label": "Registration Opening Soon",
+      "method": "finder",
+      "editionDate": "2027-10-23",
+      "url": "https://www.ironman.com/races/im703-dhofar"
+    },
     "ironman-doha-half": {
       "status": "sold-out",
       "label": "Registration Sold Out",
@@ -394,6 +415,13 @@
       "editionDate": "2027-06-13",
       "url": "https://www.ironman.com/races/im703-goseong"
     },
+    "ironman-guimaras-olympic": {
+      "status": "opening-soon",
+      "label": "Registration Opening Soon",
+      "method": "finder",
+      "editionDate": "2027-11-07",
+      "url": "https://www.ironman.com/races/5150-guimaras"
+    },
     "ironman-ha-long-bay-half": {
       "status": "open",
       "label": "Registration Now Open",
@@ -409,8 +437,8 @@
       "url": "https://www.ironman.com/races/5150-ha-long-bay"
     },
     "ironman-haines-city-half": {
-      "status": "sold-out",
-      "label": "Registration Sold Out",
+      "status": "closed",
+      "label": "Registration Closed",
       "method": "finder",
       "editionDate": "2026-12-13",
       "url": "https://www.ironman.com/races/im703-florida"
@@ -520,13 +548,6 @@
       "editionDate": "2027-05-23",
       "url": "https://www.ironman.com/races/5150-kraichgau"
     },
-    "ironman-la-quinta-half": {
-      "status": "sold-out",
-      "label": "Registration Sold Out",
-      "method": "finder",
-      "editionDate": "2026-12-06",
-      "url": "https://www.ironman.com/races/im703-la-quinta"
-    },
     "ironman-lake-george-half": {
       "status": "sold-out",
       "label": "Registration Sold Out",
@@ -545,14 +566,14 @@
       "status": "open",
       "label": "Registration Now Open",
       "method": "finder",
-      "editionDate": "2027-11-13",
+      "editionDate": "2027-11-20",
       "url": "https://www.ironman.com/races/im-malaysia"
     },
     "ironman-langkawi-half": {
       "status": "open",
       "label": "Registration Now Open",
       "method": "finder",
-      "editionDate": "2027-11-13",
+      "editionDate": "2027-11-20",
       "url": "https://www.ironman.com/races/im703-langkawi"
     },
     "ironman-lanzarote-full": {
@@ -709,13 +730,6 @@
       "editionDate": "2027-07-10",
       "url": "https://www.ironman.com/races/im703-muncie"
     },
-    "ironman-muscat-full": {
-      "status": "closed",
-      "label": "Race Weekend",
-      "method": "finder",
-      "editionDate": "2026-12-05",
-      "url": "https://www.ironman.com/races/im-oman"
-    },
     "ironman-muscat-half": {
       "status": "open",
       "label": "Registration Now Open",
@@ -765,6 +779,13 @@
       "editionDate": "2027-04-03",
       "url": "https://www.ironman.com/races/im703-oceanside"
     },
+    "ironman-ohrid-half": {
+      "status": "opening-soon",
+      "label": "Registration Opening Soon",
+      "method": "finder",
+      "editionDate": "2027-06-20",
+      "url": "https://www.ironman.com/races/im703-ohrid"
+    },
     "ironman-omaha-half": {
       "status": "open",
       "label": "Registration Now Open",
@@ -787,8 +808,8 @@
       "url": "https://www.ironman.com/races/im-canada-ottawa"
     },
     "ironman-panama-city-beach-full": {
-      "status": "opening-soon",
-      "label": "Registration Opening Soon",
+      "status": "open",
+      "label": "Registration Now Open",
       "method": "finder",
       "editionDate": "2027-11-06",
       "url": "https://www.ironman.com/races/im-florida"
@@ -1074,10 +1095,10 @@
       "url": "https://www.ironman.com/races/im703-venice-jesolo"
     },
     "ironman-veracruz-half": {
-      "status": "closed",
-      "label": "Race Weekend",
+      "status": "open",
+      "label": "Registration Now Open",
       "method": "finder",
-      "editionDate": "2026-12-06",
+      "editionDate": "2027-12-05",
       "url": "https://www.ironman.com/races/im703-veracruz"
     },
     "ironman-vichy-full": {
@@ -1088,8 +1109,8 @@
       "url": "https://www.ironman.com/races/im-vichy"
     },
     "ironman-vichy-half": {
-      "status": "open",
-      "label": "Registration Now Open",
+      "status": "general-sold-out",
+      "label": "General Registration Sold Out",
       "method": "finder",
       "editionDate": "2027-08-22",
       "url": "https://www.ironman.com/races/im703-vichy"
@@ -1133,7 +1154,7 @@
       "status": "sold-out",
       "label": "Registration Sold Out",
       "method": "finder",
-      "editionDate": "2026-12-06",
+      "editionDate": "2027-12-05",
       "url": "https://www.ironman.com/races/im703-western-australia"
     },
     "ironman-western-sydney-half": {
@@ -1166,7 +1187,7 @@
     },
     "ironman-wilmington-half": {
       "status": "open",
-      "label": "General entry: $572.00 USD",
+      "label": "General entry: $627.00 USD",
       "method": "register-page",
       "editionDate": "2027-10-16",
       "url": "https://www.ironman.com/races/im703-north-carolina/register"

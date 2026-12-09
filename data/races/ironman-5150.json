@@ -14,17 +14,21 @@
       {
         "date": "2026-01-11",
         "status": "confirmed"
+      },
+      {
+        "date": "2027-03-07",
+        "status": "confirmed"
       }
     ],
     "swim": "ocean",
     "bike": "flat",
     "run": "flat",
-    "notes": "First held January 2026; flat coastal course. 2027 date not yet announced.",
+    "notes": "First held January 2026; moves to March in 2027, alongside the new IRONMAN 70.3 Chennai. Flat coastal course.",
     "sources": [
       "https://www.ironman.com/races/5150-chennai",
       "https://labs-v2.competitor.com/results/event/bcb7933c-be95-4534-aa8a-fac5d3773eed"
     ],
-    "verifiedAt": "2026-11-23"
+    "verifiedAt": "2026-12-09"
   },
   {
     "id": "ironman-guimaras-olympic",
@@ -41,17 +45,21 @@
       {
         "date": "2026-03-08",
         "status": "confirmed"
+      },
+      {
+        "date": "2027-11-07",
+        "status": "confirmed"
       }
     ],
     "swim": "ocean",
     "bike": "hilly",
     "run": "hilly",
-    "notes": "Island race with a hilly bike and run. 2027 date not yet announced.",
+    "notes": "Island race with a hilly bike and run. Moves from March to November in 2027.",
     "sources": [
       "https://www.ironman.com/races/5150-guimaras",
       "https://labs-v2.competitor.com/results/event/cbd52b87-e406-4b7c-8a93-1d2f20f22bfd"
     ],
-    "verifiedAt": "2026-11-23"
+    "verifiedAt": "2026-12-09"
   },
   {
     "id": "ironman-nelson-mandela-bay-olympic",

@@ -274,7 +274,7 @@
       },
       {
         "date": "2027-05-02",
-        "status": "tentative"
+        "status": "confirmed"
       }
     ],
     "swim": "lake",
@@ -285,14 +285,14 @@
       "bike": 31,
       "run": 10
     },
-    "notes": "World Cup stop on a Staffordshire estate; 2-lap lake swim, 2-lap MTB, 2-lap run; 2027 date provisional on XTERRA site",
+    "notes": "World Cup stop on a Staffordshire estate; 2-lap lake swim, 2-lap MTB, 2-lap run",
     "sources": [
       "https://www.xterraplanet.com/event/xterra-weston-park",
       "https://www.xterraplanet.com/race/xterra-weston-park-full-distance-triathlon",
       "https://results.xterraplanet.com/results/472ae9f5-01ce-4352-8951-eff9a51d5d30",
       "https://xterraplanet.com/race-reports/xterra-weston-park-brings-festival-energy-to-staffordshire-uk-as-hedley-and-forissier-sweep-world-cup-weekend"
     ],
-    "verifiedAt": "2026-11-02"
+    "verifiedAt": "2026-12-09"
   },
   {
     "id": "xterra-mali-losinj-cross",
@@ -451,15 +451,11 @@
     "country": "FR",
     "lat": 45.8037,
     "lng": 1.8445,
-    "url": "https://www.xterraplanet.com/event/xterra-nouvelle-aquitaine",
+    "url": "https://www.xterra-nouvelle-aquitaine.com/",
     "editions": [
       {
         "date": "2026-06-13",
         "status": "confirmed"
-      },
-      {
-        "date": "2027-06-12",
-        "status": "tentative"
       }
     ],
     "swim": "lake",
@@ -470,14 +466,13 @@
       "bike": 33,
       "run": 10
     },
-    "notes": "Lac de Vassivière at ~650 m; 2-lap MTB (~910 m), 2-lap 10 km run (200 m); 2027 date provisional on XTERRA site",
+    "notes": "Lac de Vassivière at ~650 m; 2-lap MTB (~910 m), 2-lap 10 km run (200 m). Not on XTERRA's 2027 calendar",
     "sources": [
-      "https://www.xterraplanet.com/event/xterra-nouvelle-aquitaine",
-      "https://www.xterraplanet.com/race/xterra-nouvelle-aquitaine-full-distance-triathlon",
       "https://results.xterraplanet.com/results/e388f8b7-7977-441a-9d86-baa9a295d2c0",
-      "https://www.xterra-nouvelle-aquitaine.com/"
+      "https://www.xterra-nouvelle-aquitaine.com/",
+      "https://www.xterra-nouvelle-aquitaine.com/programme"
     ],
-    "verifiedAt": "2026-11-02"
+    "verifiedAt": "2026-12-09"
   },
   {
     "id": "xterra-molveno-cross",
@@ -613,8 +608,8 @@
         "status": "confirmed"
       },
       {
-        "date": "2027-07-11",
-        "status": "tentative"
+        "date": "2027-06-13",
+        "status": "confirmed"
       }
     ],
     "swim": "lake",
@@ -623,14 +618,14 @@
       "bike": 29,
       "run": 9
     },
-    "notes": "Lac Delage swim, Empire 47 trail network north of Quebec City; 2027 date provisional",
+    "notes": "Lac Delage swim, Empire 47 trail network north of Quebec City; moves from July to June in 2027",
     "sources": [
       "https://www.xterraplanet.com/event/xterra-quebec",
       "https://www.xterraplanet.com/race/xterra-quebec-triathlon-full-distance-individual-teams",
       "https://results.xterraplanet.com/results/df79a6a8-3c04-4810-b8d6-c7594822550a",
       "https://xterraquebec.com/"
     ],
-    "verifiedAt": "2026-11-02"
+    "verifiedAt": "2026-12-09"
   },
   {
     "id": "xterra-paipa-cross",
@@ -650,7 +645,7 @@
         "status": "confirmed"
       },
       {
-        "date": "2027-07-10",
+        "date": "2027-08-07",
         "status": "tentative"
       }
     ],
@@ -661,14 +656,14 @@
       "bike": 30,
       "run": 10
     },
-    "notes": "South American Championship; Lake Sochagota swim at ~2,500 m altitude, farmland MTB; 2027 date provisional on XTERRA site",
+    "notes": "South American Championship; Lake Sochagota swim at ~2,500 m altitude, farmland MTB; 2027 in August, date provisional",
     "sources": [
       "https://www.xterraplanet.com/event/xterra-colombia",
       "https://www.xterraplanet.com/race/xterra-colombia-full-distance-triathlon",
       "https://results.xterraplanet.com/results/5dc31cad-b8e1-4642-b618-2ede1a9120f3",
       "https://xterraplanet.com/race-reports/2026-xterra-south-american-championship-recap-in-colombia"
     ],
-    "verifiedAt": "2026-11-02"
+    "verifiedAt": "2026-12-09"
   },
   {
     "id": "xterra-scanno-cross",
@@ -688,7 +683,7 @@
       },
       {
         "date": "2027-07-24",
-        "status": "tentative"
+        "status": "confirmed"
       }
     ],
     "swim": "lake",
@@ -699,13 +694,13 @@
       "bike": 30,
       "run": 10
     },
-    "notes": "Abruzzo NP; 2x15 km MTB to the ski slopes (1,000 m), 10 km run (440 m) through Scanno; 2027 date provisional",
+    "notes": "Abruzzo NP; 2x15 km MTB to the ski slopes (1,000 m), 10 km run (440 m) through Scanno",
     "sources": [
       "https://www.xterraplanet.com/event/xterra-lake-scanno",
       "https://www.xterraplanet.com/race/xterra-lake-scanno-full-distance-triathlon",
       "https://results.xterraplanet.com/results/7f748889-5fd7-47b7-9b6e-3eedac75e286"
     ],
-    "verifiedAt": "2026-11-02"
+    "verifiedAt": "2026-12-09"
   },
   {
     "id": "xterra-portland-cross",
@@ -919,7 +914,7 @@
       },
       {
         "date": "2027-08-29",
-        "status": "tentative"
+        "status": "confirmed"
       }
     ],
     "swim": "lake",
@@ -929,13 +924,13 @@
       "bike": 26,
       "run": 10
     },
-    "notes": "Boulevard Lake swim, MTB in Trowbridge Forest; run = 2 laps of the 10 km trail course (~140 m); 2027 date provisional",
+    "notes": "Boulevard Lake swim, MTB in Trowbridge Forest; run = 2 laps of the 10 km trail course (~140 m)",
     "sources": [
       "https://www.xterraplanet.com/event/xterra-sleeping-giant",
       "https://www.xterraplanet.com/race/xterra-sleeping-giant-full-distance-triathlon",
       "https://results.xterraplanet.com/results/e9462c72-c8ea-4d32-b95f-7a9f7002af48"
     ],
-    "verifiedAt": "2026-11-02"
+    "verifiedAt": "2026-12-09"
   },
   {
     "id": "xterra-las-catalinas-cross",
@@ -955,7 +950,7 @@
       },
       {
         "date": "2027-08-22",
-        "status": "tentative"
+        "status": "confirmed"
       }
     ],
     "swim": "ocean",
@@ -966,14 +961,14 @@
       "bike": 27.3,
       "run": 10.4
     },
-    "notes": "Car-free beach town in Guanacaste; Pacific swim, dry-forest MTB, 2-lap beach/trail run; 2027 date provisional",
+    "notes": "Car-free beach town in Guanacaste; Pacific swim, dry-forest MTB, 2-lap beach/trail run",
     "sources": [
       "https://www.xterraplanet.com/event/xterra-costa-rica",
       "https://www.xterraplanet.com/race/xterra-costa-rica-full-distance-triathlon",
       "https://results.xterraplanet.com/results/beffc38d-3d04-4d1b-90c8-c0a192f0f984",
       "https://xterraplanet.com/race-reports/2026-xterra-costa-rica-hosted-triathlon-legends-trail-champions-and-off-roads-next-generation"
     ],
-    "verifiedAt": "2026-11-02"
+    "verifiedAt": "2026-12-09"
   },
   {
     "id": "xterra-altaussee-cross",

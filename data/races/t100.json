@@ -652,13 +652,13 @@
     "editions": [
       {
         "date": "2027-10-02",
-        "status": "tentative"
+        "status": "confirmed"
       }
     ],
     "swim": "ocean",
     "bike": "flat",
     "run": "flat",
-    "notes": "Organiser site: 2-3 Oct 2027, T100 lists: 9-10 Oct; organiser's Saturday used. Marine-lake swim, flat Landes roads.",
+    "notes": "T100 Challenger on Saturday; Olympic and sprint on Sunday. Marine-lake swim, flat Landes roads.",
     "sources": [
       "https://t100triathlon.com/media-releases/triathlon-world-tour-announces-31-more-races-for-2027/",
       "https://t100triathlon.com/t100-age-group-world-championships/",
@@ -666,7 +666,7 @@
       "https://challenge-vieuxboucau.com/?lang=en",
       "https://challenge-vieuxboucau.com/frais-dinscription-2/?lang=en"
     ],
-    "verifiedAt": "2026-11-20"
+    "verifiedAt": "2026-12-09"
   },
   {
     "id": "t100-peguera-mallorca-t100",

@@ -1826,17 +1826,21 @@
       {
         "date": "2026-12-06",
         "status": "confirmed"
+      },
+      {
+        "date": "2027-12-05",
+        "status": "confirmed"
       }
     ],
     "swim": "ocean",
     "bike": "flat",
     "run": "flat",
-    "notes": "Inaugural edition. Swim at Gaviotas Beach in Boca del Río, two-loop bike, run along the Veracruz malecón.",
+    "notes": "First held 2026. Swim at Gaviotas Beach in Boca del Río, two-loop bike, run along the Veracruz malecón.",
     "sources": [
       "https://www.ironman.com/races/im703-veracruz",
       "https://www.ironman.com/races/im703-veracruz/directions"
     ],
-    "verifiedAt": "2026-09-25"
+    "verifiedAt": "2026-12-09"
   },
   {
     "id": "ironman-haines-city-half",

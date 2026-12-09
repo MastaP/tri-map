@@ -906,18 +906,18 @@
       },
       {
         "date": "2027-08-15",
-        "status": "tentative"
+        "status": "confirmed"
       }
     ],
     "swim": "lake",
     "bike": "mountainous",
     "run": "rolling",
-    "notes": "Held every 15 August (2027 date assumed); Embrun lake swim; 185 km bike (5,000 m) over Col d'Izoard (2,360 m); 3-lap run (400 m)",
+    "notes": "Held every 15 August; Embrun lake swim; 185 km bike (5,000 m) over Col d'Izoard (2,360 m); 3-lap run (400 m)",
     "sources": [
       "https://www.embrunman.com/",
       "https://www.embrunman.com/longue-distance/"
     ],
-    "verifiedAt": "2026-10-27"
+    "verifiedAt": "2026-12-09"
   },
   {
     "id": "independent-aberfeldy-half",
