@@ -59,7 +59,9 @@ describe('prices and "sold out"', () => {
       expect(isPrice(p), p).toBe(true);
     }
     for (const p of ['$1,042.70 USD', 'USD $792', '$1,505 NZD']) expect(isPrice(p), p).toBe(true);
-    for (const p of ['SOLD OUT', 'OPENING SOON', 'Fundraise $1,900', '2027', 'Register now', '']) {
+    // A currency code written against the amount, as on the IRONMAN 70.3 Ohrid page.
+    for (const p of ['MKD30,983.26', '30,983.26MKD']) expect(isPrice(p), p).toBe(true);
+    for (const p of ['SOLD OUT', 'OPENING SOON', 'Fundraise $1,900', '2027', 'Register now', '', 'ABCD100']) {
       expect(isPrice(p), p).toBe(false);
     }
     expect(isSoldOutText(' SOLD OUT ')).toBe(true);

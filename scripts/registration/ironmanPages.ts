@@ -30,10 +30,11 @@ const SPECIAL_CARD = /foundation|charity|special\s+entr|travel|package|bundle/i;
 const SPECIAL_BANNER = /\b(special|charity|foundation|travel|package|bundle)\b[^|]*\bavailable\b/i;
 
 const SOLD_OUT = /^\W*sold[\s-]*out\W*$/i;
-const CURRENCY = /[$€£¥₩₹]|\b[A-Z]{3}\b|^R(?=\s?\d)/;
+/** A currency symbol, a three-letter code (also written against the amount: "MKD30,983.26"), or South Africa's R. */
+const CURRENCY = /[$€£¥₩₹]|(?<![A-Za-z])[A-Z]{3}(?![A-Za-z])|^R(?=\s?\d)/;
 const AMOUNT = /^[^a-z]*\d[^a-z]*$/;
 
-/** "$492.39 USD", "944.50 €", "R4990.52", "CHF 926.58", "US$480.00", "946€": a price. */
+/** "$492.39 USD", "944.50 €", "R4990.52", "CHF 926.58", "US$480.00", "946€", "MKD30,983.26": a price. */
 export function isPrice(text: string): boolean {
   const t = text.trim();
   return AMOUNT.test(t) && CURRENCY.test(t) && !/SOLD|OPEN|SOON|CLOSED|FULL|WAIT/i.test(t);
