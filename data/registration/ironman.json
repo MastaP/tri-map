@@ -1,6 +1,6 @@
 {
   "source": "https://www.ironman.com/races",
-  "checkedAt": "2026-12-09T08:55:58.822Z",
+  "checkedAt": "2026-12-11T14:56:16.678Z",
   "races": {
     "ironman-agadir-half": {
       "status": "open",
@@ -192,8 +192,8 @@
       "url": "https://www.ironman.com/races/im-chattanooga/register"
     },
     "ironman-chattanooga-half": {
-      "status": "open",
-      "label": "Registration Now Open",
+      "status": "general-sold-out",
+      "label": "General Registration Sold Out",
       "method": "finder",
       "editionDate": "2027-05-16",
       "url": "https://www.ironman.com/races/im703-chattanooga"
@@ -409,11 +409,18 @@
       "url": "https://www.ironman.com/races/im703-musselman/register"
     },
     "ironman-goseong-half": {
-      "status": "open",
-      "label": "Registration Now Open",
+      "status": "sold-out",
+      "label": "Registration Sold Out",
       "method": "finder",
       "editionDate": "2027-06-13",
       "url": "https://www.ironman.com/races/im703-goseong"
+    },
+    "ironman-great-falls-full": {
+      "status": "open",
+      "label": "General entry: $1012.00 USD",
+      "method": "register-page",
+      "editionDate": "2027-08-15",
+      "url": "https://www.ironman.com/races/im-montana/register"
     },
     "ironman-guimaras-olympic": {
       "status": "opening-soon",
@@ -438,7 +445,7 @@
     },
     "ironman-haines-city-half": {
       "status": "closed",
-      "label": "Registration Closed",
+      "label": "Race Weekend",
       "method": "finder",
       "editionDate": "2026-12-13",
       "url": "https://www.ironman.com/races/im703-florida"
@@ -507,8 +514,8 @@
       "url": "https://www.ironman.com/races/5150-jujuy"
     },
     "ironman-kalmar-full": {
-      "status": "general-sold-out",
-      "label": "General Registration Sold Out",
+      "status": "sold-out",
+      "label": "Registration Sold Out",
       "method": "finder",
       "editionDate": "2027-08-21",
       "url": "https://www.ironman.com/races/im-kalmar"
@@ -535,11 +542,11 @@
       "url": "https://www.ironman.com/races/im703-hawaii"
     },
     "ironman-kraichgau-half": {
-      "status": "sold-out",
-      "label": "General entry: SOLD OUT",
-      "method": "register-page",
+      "status": "general-sold-out",
+      "label": "General Registration Sold Out",
+      "method": "finder",
       "editionDate": "2027-05-23",
-      "url": "https://www.ironman.com/races/im703-kraichgau/register"
+      "url": "https://www.ironman.com/races/im703-kraichgau"
     },
     "ironman-kraichgau-olympic": {
       "status": "open",
@@ -612,8 +619,8 @@
       "url": "https://www.ironman.com/races/im703-leipzig"
     },
     "ironman-les-sables-dolonne-full": {
-      "status": "general-sold-out",
-      "label": "General Registration Sold Out",
+      "status": "sold-out",
+      "label": "Registration Sold Out",
       "method": "finder",
       "editionDate": "2027-06-27",
       "url": "https://www.ironman.com/races/im-les-sables-dolonne"
@@ -730,6 +737,13 @@
       "editionDate": "2027-07-10",
       "url": "https://www.ironman.com/races/im703-muncie"
     },
+    "ironman-muscat-full": {
+      "status": "opening-soon",
+      "label": "Registration Opening Soon",
+      "method": "finder",
+      "editionDate": "2027-12-04",
+      "url": "https://www.ironman.com/races/im-oman"
+    },
     "ironman-muscat-half": {
       "status": "open",
       "label": "Registration Now Open",
@@ -780,11 +794,11 @@
       "url": "https://www.ironman.com/races/im703-oceanside"
     },
     "ironman-ohrid-half": {
-      "status": "opening-soon",
-      "label": "Registration Opening Soon",
-      "method": "finder",
+      "status": "open",
+      "label": "General entry: MKD30,983.26",
+      "method": "register-page",
       "editionDate": "2027-06-20",
-      "url": "https://www.ironman.com/races/im703-ohrid"
+      "url": "https://www.ironman.com/races/im703-ohrid/register"
     },
     "ironman-omaha-half": {
       "status": "open",
@@ -835,6 +849,13 @@
       "editionDate": "2027-04-11",
       "url": "https://www.ironman.com/races/im-penghu"
     },
+    "ironman-porec-full": {
+      "status": "opening-soon",
+      "label": "Registration Opening Soon",
+      "method": "finder",
+      "editionDate": "2027-10-24",
+      "url": "https://www.ironman.com/races/im-croatia"
+    },
     "ironman-porec-half": {
       "status": "sold-out",
       "label": "Registration Sold Out",
@@ -864,8 +885,8 @@
       "url": "https://www.ironman.com/races/im703-pucon"
     },
     "ironman-puerto-varas-half": {
-      "status": "open",
-      "label": "Registration Now Open",
+      "status": "closed",
+      "label": "Registration Closed",
       "method": "finder",
       "editionDate": "2027-04-04",
       "url": "https://www.ironman.com/races/im703-puerto-varas"
@@ -1123,8 +1144,8 @@
       "url": "https://www.ironman.com/races/im703-victoria"
     },
     "ironman-vilamoura-algarve-half": {
-      "status": "general-sold-out",
-      "label": "General Registration Sold Out",
+      "status": "sold-out",
+      "label": "Registration Sold Out",
       "method": "finder",
       "editionDate": "2027-04-03",
       "url": "https://www.ironman.com/races/im703-vilamoura-algarve"

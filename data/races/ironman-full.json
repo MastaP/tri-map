@@ -1270,6 +1270,10 @@
       {
         "date": "2026-12-05",
         "status": "confirmed"
+      },
+      {
+        "date": "2027-12-04",
+        "status": "confirmed"
       }
     ],
     "swim": "ocean",
@@ -1280,7 +1284,7 @@
       "https://www.ironman.com/races/im-oman",
       "https://www.ironman.com/races/im-oman/directions"
     ],
-    "verifiedAt": "2026-09-25"
+    "verifiedAt": "2026-12-11"
   },
   {
     "id": "ironman-busselton-full",
@@ -1449,5 +1453,32 @@
       "https://www.ironman.com/races/im-knokke-heist"
     ],
     "verifiedAt": "2026-09-25"
+  },
+  {
+    "id": "ironman-porec-full",
+    "name": "IRONMAN Poreč Istria Croatia",
+    "brand": "ironman",
+    "series": "IRONMAN",
+    "distance": "full",
+    "city": "Poreč",
+    "country": "HR",
+    "lat": 45.1964,
+    "lng": 13.5892,
+    "url": "https://www.ironman.com/races/im-croatia",
+    "editions": [
+      {
+        "date": "2027-10-24",
+        "status": "confirmed"
+      }
+    ],
+    "swim": "ocean",
+    "bike": "rolling",
+    "run": "rolling",
+    "notes": "New race, first edition 2027, a week after IRONMAN 70.3 Poreč. Swim at Plava Laguna; bike and run are two laps of the 70.3 courses.",
+    "sources": [
+      "https://www.ironman.com/races/im-croatia",
+      "https://www.ironman.com/races/im-croatia/course"
+    ],
+    "verifiedAt": "2026-12-11"
   }
 ]
