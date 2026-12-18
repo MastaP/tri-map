@@ -61,6 +61,8 @@ describe('prices and "sold out"', () => {
     for (const p of ['$1,042.70 USD', 'USD $792', '$1,505 NZD']) expect(isPrice(p), p).toBe(true);
     // A currency code written against the amount, as on the IRONMAN 70.3 Ohrid page.
     for (const p of ['MKD30,983.26', '30,983.26MKD']) expect(isPrice(p), p).toBe(true);
+    // Malaysian ringgit, as on the IRONMAN Malaysia and 70.3 Desaru Coast pages.
+    for (const p of ['RM 3,966.64', 'RM2171.68']) expect(isPrice(p), p).toBe(true);
     for (const p of ['SOLD OUT', 'OPENING SOON', 'Fundraise $1,900', '2027', 'Register now', '', 'ABCD100']) {
       expect(isPrice(p), p).toBe(false);
     }
