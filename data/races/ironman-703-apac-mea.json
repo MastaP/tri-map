@@ -272,19 +272,23 @@
       {
         "date": "2026-05-17",
         "status": "confirmed"
+      },
+      {
+        "date": "2027-05-16",
+        "status": "confirmed"
       }
     ],
     "swim": "lake",
     "bike": "flat",
     "run": "flat",
-    "notes": "Lake swim and run at Bright Tian Yuan, Chongming Island; flat course. 2027 date not yet announced.",
+    "notes": "Lake swim and run at Bright Tian Yuan, Chongming Island; flat course.",
     "sources": [
       "https://www.ironman.com/races/im703-shanghai-chongming",
       "https://labs-v2.competitor.com/results/event/94dd54fc-db4f-e811-941e-005056951bf1",
       "https://www.ironman.com/races/im703-shanghai-chongming/schedule",
       "https://www.ironman.com/races/im703-shanghai-chongming/directions"
     ],
-    "verifiedAt": "2026-10-27"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "ironman-durban-half",
@@ -700,6 +704,10 @@
       {
         "date": "2026-11-01",
         "status": "confirmed"
+      },
+      {
+        "date": "2027-10-31",
+        "status": "confirmed"
       }
     ],
     "swim": "ocean",
@@ -710,7 +718,7 @@
       "https://www.ironman.com/races/im703-kenting",
       "https://www.ironman.com/races/im703-kenting/schedule"
     ],
-    "verifiedAt": "2026-09-25"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "ironman-melbourne-half",

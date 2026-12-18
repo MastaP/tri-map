@@ -1721,6 +1721,10 @@
       {
         "date": "2026-11-29",
         "status": "confirmed"
+      },
+      {
+        "date": "2027-11-21",
+        "status": "confirmed"
       }
     ],
     "swim": "river",
@@ -1730,7 +1734,7 @@
     "sources": [
       "https://www.ironman.com/races/im703-sergipe"
     ],
-    "verifiedAt": "2026-10-27"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "ironman-cartagena-half",
@@ -1747,6 +1751,10 @@
       {
         "date": "2026-11-29",
         "status": "confirmed"
+      },
+      {
+        "date": "2027-11-28",
+        "status": "confirmed"
       }
     ],
     "swim": "ocean",
@@ -1756,7 +1764,7 @@
     "sources": [
       "https://www.ironman.com/races/im703-cartagena"
     ],
-    "verifiedAt": "2026-09-25"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "ironman-valdivia-half",
@@ -1773,6 +1781,10 @@
       {
         "date": "2026-11-29",
         "status": "confirmed"
+      },
+      {
+        "date": "2027-11-28",
+        "status": "confirmed"
       }
     ],
     "swim": "river",
@@ -1782,7 +1794,7 @@
     "sources": [
       "https://www.ironman.com/races/im703-valdivia"
     ],
-    "verifiedAt": "2026-09-25"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "ironman-la-quinta-half",
@@ -1799,6 +1811,10 @@
       {
         "date": "2026-12-06",
         "status": "confirmed"
+      },
+      {
+        "date": "2027-12-05",
+        "status": "confirmed"
       }
     ],
     "swim": "lake",
@@ -1809,7 +1825,7 @@
       "https://www.ironman.com/races/im703-la-quinta",
       "https://www.ironman.com/stories/news-updates/journey-starts-here-ironman-releases-its-full-2026-schedule-events-across"
     ],
-    "verifiedAt": "2026-09-25"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "ironman-veracruz-half",
@@ -1979,5 +1995,59 @@
       "https://www.ironman.com/races/im703-asuncion"
     ],
     "verifiedAt": "2026-11-02"
+  },
+  {
+    "id": "ironman-goiania-half",
+    "name": "IRONMAN 70.3 Goiânia",
+    "brand": "ironman",
+    "series": "IRONMAN 70.3",
+    "distance": "half",
+    "city": "Goiânia",
+    "country": "BR",
+    "lat": -16.7186,
+    "lng": -49.1924,
+    "url": "https://www.ironman.com/races/im703-goiania",
+    "editions": [
+      {
+        "date": "2027-07-18",
+        "status": "confirmed"
+      }
+    ],
+    "swim": "lake",
+    "bike": "rolling",
+    "run": "flat",
+    "notes": "New race, first edition 2027. Swim at Lago do Parque Engopa; bike to the Ayrton Senna racetrack for the 3-lap run and finish.",
+    "sources": [
+      "https://www.ironman.com/races/im703-goiania",
+      "https://www.ironman.com/races/im703-goiania/course"
+    ],
+    "verifiedAt": "2026-12-18"
+  },
+  {
+    "id": "ironman-tulsa-half",
+    "name": "IRONMAN 70.3 Oklahoma",
+    "brand": "ironman",
+    "series": "IRONMAN 70.3",
+    "distance": "half",
+    "city": "Tulsa",
+    "country": "US",
+    "lat": 36.1329,
+    "lng": -95.9937,
+    "url": "https://www.ironman.com/races/im703-oklahoma",
+    "editions": [
+      {
+        "date": "2027-10-03",
+        "status": "confirmed"
+      }
+    ],
+    "swim": "lake",
+    "bike": "rolling",
+    "run": "flat",
+    "notes": "New race, first edition 2027. Swim in Zink Lake on the Arkansas River; one-lap bike with 600+ m of climbing; 2-lap riverside run.",
+    "sources": [
+      "https://www.ironman.com/races/im703-oklahoma",
+      "https://www.ironman.com/races/im703-oklahoma/course"
+    ],
+    "verifiedAt": "2026-12-18"
   }
 ]

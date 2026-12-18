@@ -701,5 +701,32 @@
       "https://www.ironman.com/races/5150-subic-bay-philippines"
     ],
     "verifiedAt": "2026-11-23"
+  },
+  {
+    "id": "ironman-cagayan-de-oro-olympic",
+    "name": "5150 Cagayan de Oro",
+    "brand": "ironman",
+    "series": "IRONMAN 5150",
+    "distance": "olympic",
+    "city": "Cagayan de Oro",
+    "country": "PH",
+    "lat": 8.4814,
+    "lng": 124.6564,
+    "url": "https://www.ironman.com/races/5150-cagayan-de-oro",
+    "editions": [
+      {
+        "date": "2027-10-10",
+        "status": "confirmed"
+      }
+    ],
+    "swim": "ocean",
+    "bike": "flat",
+    "run": "flat",
+    "notes": "New race, first edition 2027. Swim in Macajalar Bay; point-to-point bike to Limketkai Center for the 2-lap run and finish.",
+    "sources": [
+      "https://www.ironman.com/races/5150-cagayan-de-oro",
+      "https://www.ironman.com/races/5150-cagayan-de-oro/course"
+    ],
+    "verifiedAt": "2026-12-18"
   }
 ]

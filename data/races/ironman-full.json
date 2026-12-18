@@ -1243,6 +1243,10 @@
       {
         "date": "2026-11-29",
         "status": "confirmed"
+      },
+      {
+        "date": "2027-11-28",
+        "status": "confirmed"
       }
     ],
     "swim": "river",
@@ -1253,7 +1257,7 @@
       "https://www.ironman.com/races/im-valdivia",
       "https://www.ironman.com/stories/news-updates/valdivia-chile-host-its-first-full-distance-ironman-triathlon-2026"
     ],
-    "verifiedAt": "2026-09-25"
+    "verifiedAt": "2026-12-18"
   },
   {
     "id": "ironman-muscat-full",

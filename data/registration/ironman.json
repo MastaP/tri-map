@@ -1,6 +1,6 @@
 {
   "source": "https://www.ironman.com/races",
-  "checkedAt": "2026-12-11T14:56:16.678Z",
+  "checkedAt": "2026-12-18T12:41:44.587Z",
   "races": {
     "ironman-agadir-half": {
       "status": "open",
@@ -37,6 +37,13 @@
       "editionDate": "2027-02-14",
       "url": "https://www.ironman.com/races/im703-amdavad"
     },
+    "ironman-aracaju-half": {
+      "status": "opening-soon",
+      "label": "Registration Opening Soon",
+      "method": "finder",
+      "editionDate": "2027-11-21",
+      "url": "https://www.ironman.com/races/im703-sergipe"
+    },
     "ironman-asuncion-half": {
       "status": "open",
       "label": "Registration Now Open",
@@ -58,13 +65,6 @@
       "editionDate": "2027-07-25",
       "url": "https://www.ironman.com/races/im703-maine"
     },
-    "ironman-bahrain-half": {
-      "status": "closed",
-      "label": "Race Weekend",
-      "method": "finder",
-      "editionDate": "2026-12-11",
-      "url": "https://www.ironman.com/races/im703-bahrain"
-    },
     "ironman-barranquilla-half": {
       "status": "open",
       "label": "Registration Now Open",
@@ -74,17 +74,17 @@
     },
     "ironman-belgrade-half": {
       "status": "open",
-      "label": "General entry: €495.00",
+      "label": "General entry: €547.00",
       "method": "register-page",
       "editionDate": "2027-09-12",
       "url": "https://www.ironman.com/races/im703-belgrade/register"
     },
     "ironman-boise-half": {
       "status": "open",
-      "label": "General entry: $515.84 USD",
-      "method": "register-page",
+      "label": "Registration Now Open",
+      "method": "finder",
       "editionDate": "2027-07-24",
-      "url": "https://www.ironman.com/races/im703-boise/register"
+      "url": "https://www.ironman.com/races/im703-boise"
     },
     "ironman-bolton-half": {
       "status": "general-sold-out",
@@ -113,6 +113,13 @@
       "method": "finder",
       "editionDate": "2027-12-05",
       "url": "https://www.ironman.com/races/im-western-australia"
+    },
+    "ironman-cagayan-de-oro-olympic": {
+      "status": "open",
+      "label": "Registration Now Open",
+      "method": "finder",
+      "editionDate": "2027-10-10",
+      "url": "https://www.ironman.com/races/5150-cagayan-de-oro"
     },
     "ironman-cairns-full": {
       "status": "open",
@@ -155,6 +162,13 @@
       "method": "finder",
       "editionDate": "2027-05-09",
       "url": "https://www.ironman.com/races/5150-camiguin"
+    },
+    "ironman-cartagena-half": {
+      "status": "open",
+      "label": "Registration Now Open",
+      "method": "finder",
+      "editionDate": "2027-11-28",
+      "url": "https://www.ironman.com/races/im703-cartagena"
     },
     "ironman-cartagena-olympic": {
       "status": "open",
@@ -221,10 +235,10 @@
     },
     "ironman-coeur-dalene-half": {
       "status": "open",
-      "label": "General entry: $539.29 USD",
-      "method": "register-page",
+      "label": "Registration Now Open",
+      "method": "finder",
       "editionDate": "2027-06-27",
-      "url": "https://www.ironman.com/races/im703-coeur-dalene/register"
+      "url": "https://www.ironman.com/races/im703-coeur-dalene"
     },
     "ironman-colombo-half": {
       "status": "open",
@@ -249,7 +263,7 @@
     },
     "ironman-costa-navarino-half": {
       "status": "open",
-      "label": "General entry: 533,32€",
+      "label": "General entry: 611,07€",
       "method": "register-page",
       "editionDate": "2027-10-31",
       "url": "https://www.ironman.com/races/im703-greece/register"
@@ -305,10 +319,10 @@
     },
     "ironman-desaru-coast-half": {
       "status": "open",
-      "label": "Registration Now Open",
-      "method": "finder",
+      "label": "General entry: RM 2171.68",
+      "method": "register-page",
       "editionDate": "2027-07-25",
-      "url": "https://www.ironman.com/races/im703-desaru-coast"
+      "url": "https://www.ironman.com/races/im703-desaru-coast/register"
     },
     "ironman-dhofar-half": {
       "status": "opening-soon",
@@ -402,11 +416,18 @@
       "url": "https://www.ironman.com/races/im703-geelong"
     },
     "ironman-geneva-ny-half": {
-      "status": "open",
-      "label": "General entry: $594.00 USD",
-      "method": "register-page",
+      "status": "general-sold-out",
+      "label": "General Registration Sold Out",
+      "method": "finder",
       "editionDate": "2027-07-11",
-      "url": "https://www.ironman.com/races/im703-musselman/register"
+      "url": "https://www.ironman.com/races/im703-musselman"
+    },
+    "ironman-goiania-half": {
+      "status": "open",
+      "label": "Registration Now Open",
+      "method": "finder",
+      "editionDate": "2027-07-18",
+      "url": "https://www.ironman.com/races/im703-goiania"
     },
     "ironman-goseong-half": {
       "status": "sold-out",
@@ -423,8 +444,8 @@
       "url": "https://www.ironman.com/races/im-montana/register"
     },
     "ironman-guimaras-olympic": {
-      "status": "opening-soon",
-      "label": "Registration Opening Soon",
+      "status": "open",
+      "label": "Registration Now Open",
       "method": "finder",
       "editionDate": "2027-11-07",
       "url": "https://www.ironman.com/races/5150-guimaras"
@@ -442,13 +463,6 @@
       "method": "finder",
       "editionDate": "2027-03-20",
       "url": "https://www.ironman.com/races/5150-ha-long-bay"
-    },
-    "ironman-haines-city-half": {
-      "status": "closed",
-      "label": "Race Weekend",
-      "method": "finder",
-      "editionDate": "2026-12-13",
-      "url": "https://www.ironman.com/races/im703-florida"
     },
     "ironman-hamburg-full": {
       "status": "general-sold-out",
@@ -520,6 +534,13 @@
       "editionDate": "2027-08-21",
       "url": "https://www.ironman.com/races/im-kalmar"
     },
+    "ironman-kenting-half": {
+      "status": "open",
+      "label": "Registration Now Open",
+      "method": "finder",
+      "editionDate": "2027-10-31",
+      "url": "https://www.ironman.com/races/im703-kenting"
+    },
     "ironman-klagenfurt-full": {
       "status": "sold-out",
       "label": "Registration Sold Out",
@@ -542,8 +563,8 @@
       "url": "https://www.ironman.com/races/im703-hawaii"
     },
     "ironman-kraichgau-half": {
-      "status": "general-sold-out",
-      "label": "General Registration Sold Out",
+      "status": "sold-out",
+      "label": "Registration Sold Out",
       "method": "finder",
       "editionDate": "2027-05-23",
       "url": "https://www.ironman.com/races/im703-kraichgau"
@@ -554,6 +575,13 @@
       "method": "finder",
       "editionDate": "2027-05-23",
       "url": "https://www.ironman.com/races/5150-kraichgau"
+    },
+    "ironman-la-quinta-half": {
+      "status": "open",
+      "label": "General entry: $532.20 USD",
+      "method": "register-page",
+      "editionDate": "2027-12-05",
+      "url": "https://www.ironman.com/races/im703-la-quinta/register"
     },
     "ironman-lake-george-half": {
       "status": "sold-out",
@@ -571,17 +599,17 @@
     },
     "ironman-langkawi-full": {
       "status": "open",
-      "label": "Registration Now Open",
-      "method": "finder",
+      "label": "General entry: RM 3,966.64",
+      "method": "register-page",
       "editionDate": "2027-11-20",
-      "url": "https://www.ironman.com/races/im-malaysia"
+      "url": "https://www.ironman.com/races/im-malaysia/register"
     },
     "ironman-langkawi-half": {
       "status": "open",
-      "label": "Registration Now Open",
-      "method": "finder",
+      "label": "General entry: RM 2,393.28",
+      "method": "register-page",
       "editionDate": "2027-11-20",
-      "url": "https://www.ironman.com/races/im703-langkawi"
+      "url": "https://www.ironman.com/races/im703-langkawi/register"
     },
     "ironman-lanzarote-full": {
       "status": "sold-out",
@@ -766,8 +794,8 @@
       "url": "https://www.ironman.com/races/5150-nelson-mandela-bay"
     },
     "ironman-new-zealand-half": {
-      "status": "open",
-      "label": "Registration Now Open",
+      "status": "general-sold-out",
+      "label": "General Registration Sold Out",
       "method": "finder",
       "editionDate": "2027-03-06",
       "url": "https://www.ironman.com/races/im703-new-zealand"
@@ -829,8 +857,8 @@
       "url": "https://www.ironman.com/races/im-florida"
     },
     "ironman-panama-city-beach-half": {
-      "status": "open",
-      "label": "Registration Now Open",
+      "status": "general-sold-out",
+      "label": "General Registration Sold Out",
       "method": "finder",
       "editionDate": "2027-05-08",
       "url": "https://www.ironman.com/races/im703-gulf-coast"
@@ -850,11 +878,11 @@
       "url": "https://www.ironman.com/races/im-penghu"
     },
     "ironman-porec-full": {
-      "status": "opening-soon",
-      "label": "Registration Opening Soon",
-      "method": "finder",
+      "status": "open",
+      "label": "General entry: €838.75",
+      "method": "register-page",
       "editionDate": "2027-10-24",
-      "url": "https://www.ironman.com/races/im-croatia"
+      "url": "https://www.ironman.com/races/im-croatia/register"
     },
     "ironman-porec-half": {
       "status": "sold-out",
@@ -885,8 +913,8 @@
       "url": "https://www.ironman.com/races/im703-pucon"
     },
     "ironman-puerto-varas-half": {
-      "status": "closed",
-      "label": "Registration Closed",
+      "status": "open",
+      "label": "Registration Now Open",
       "method": "finder",
       "editionDate": "2027-04-04",
       "url": "https://www.ironman.com/races/im703-puerto-varas"
@@ -907,10 +935,10 @@
     },
     "ironman-redding-half": {
       "status": "open",
-      "label": "General entry: $531.48 USD",
-      "method": "register-page",
+      "label": "Registration Now Open",
+      "method": "finder",
       "editionDate": "2027-05-23",
-      "url": "https://www.ironman.com/races/im703-northern-california/register"
+      "url": "https://www.ironman.com/races/im703-northern-california"
     },
     "ironman-richland-half": {
       "status": "open",
@@ -935,10 +963,10 @@
     },
     "ironman-ruidoso-half": {
       "status": "open",
-      "label": "General entry: $503.56 USD",
-      "method": "register-page",
+      "label": "Registration Now Open",
+      "method": "finder",
       "editionDate": "2027-07-11",
-      "url": "https://www.ironman.com/races/im703-ruidoso-new-mexico/register"
+      "url": "https://www.ironman.com/races/im703-ruidoso-new-mexico"
     },
     "ironman-sacramento-full": {
       "status": "general-sold-out",
@@ -991,10 +1019,10 @@
     },
     "ironman-sandusky-half": {
       "status": "open",
-      "label": "General entry: $486.97 USD",
-      "method": "register-page",
+      "label": "Registration Now Open",
+      "method": "finder",
       "editionDate": "2027-07-18",
-      "url": "https://www.ironman.com/races/im703-ohio/register"
+      "url": "https://www.ironman.com/races/im703-ohio"
     },
     "ironman-santa-cruz-half": {
       "status": "open",
@@ -1009,6 +1037,13 @@
       "method": "finder",
       "editionDate": "2027-09-19",
       "url": "https://www.ironman.com/races/im703-sao-paulo"
+    },
+    "ironman-shanghai-chongming-half": {
+      "status": "opening-soon",
+      "label": "Registration Opening Soon",
+      "method": "finder",
+      "editionDate": "2027-05-16",
+      "url": "https://www.ironman.com/races/im703-shanghai-chongming"
     },
     "ironman-south-hokkaido-full": {
       "status": "open",
@@ -1026,10 +1061,10 @@
     },
     "ironman-state-college-half": {
       "status": "open",
-      "label": "General entry: $508.76 USD",
-      "method": "register-page",
+      "label": "Registration Now Open",
+      "method": "finder",
       "editionDate": "2027-05-23",
-      "url": "https://www.ironman.com/races/im703-pennsylvania/register"
+      "url": "https://www.ironman.com/races/im703-pennsylvania"
     },
     "ironman-subic-bay-olympic": {
       "status": "open",
@@ -1100,6 +1135,27 @@
       "method": "finder",
       "editionDate": "2027-06-06",
       "url": "https://www.ironman.com/races/im703-tours"
+    },
+    "ironman-tulsa-half": {
+      "status": "open",
+      "label": "General entry: $530.21 USD",
+      "method": "register-page",
+      "editionDate": "2027-10-03",
+      "url": "https://www.ironman.com/races/im703-oklahoma/register"
+    },
+    "ironman-valdivia-full": {
+      "status": "closed",
+      "label": "Registration Closed",
+      "method": "finder",
+      "editionDate": "2027-11-28",
+      "url": "https://www.ironman.com/races/im-valdivia"
+    },
+    "ironman-valdivia-half": {
+      "status": "closed",
+      "label": "Registration Closed",
+      "method": "finder",
+      "editionDate": "2027-11-28",
+      "url": "https://www.ironman.com/races/im703-valdivia"
     },
     "ironman-valencia-half": {
       "status": "sold-out",

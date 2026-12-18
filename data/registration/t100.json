@@ -1,6 +1,6 @@
 {
   "source": "https://front-api.registrations.protriathletes.org/edition/url/",
-  "checkedAt": "2026-12-11T14:45:22.766Z",
+  "checkedAt": "2026-12-18T12:35:37.315Z",
   "races": {
     "t100-gold-coast-t100": {
       "status": "open",
@@ -22,13 +22,6 @@
       "method": "organiser",
       "editionDate": "2027-09-19",
       "url": "https://in.registrations.protriathletes.org/marbella-t100-2027"
-    },
-    "t100-qatar-t100": {
-      "status": "sold-out",
-      "label": "ENTRIES SOLD OUT · Triathlon - 100km - Individual",
-      "method": "organiser",
-      "editionDate": "2026-12-12",
-      "url": "https://in.registrations.protriathletes.org/qatar-t100-2026"
     },
     "t100-saudi-arabia-t100": {
       "status": "open",
